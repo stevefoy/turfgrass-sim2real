@@ -1,0 +1,459 @@
+{
+  "schema": "turfgrass_sim2real/cyclegan_turbo_method/v1",
+  "method": "CycleGAN-Turbo",
+  "nickname": "TurboGAN",
+  "nickname_note": "TurboGAN refers to CycleGAN-Turbo in this project and is not a separate architecture.",
+  "status": "completed_screening_pilot",
+  "run_date": "2026-12-08",
+  "upstream": {
+    "repository": "https://github.com/GaParmar/img2img-turbo",
+    "commit": "86f54146590ffb4543c8cf85b5a36657da670924",
+    "code_license": "MIT",
+    "code_license_url": "https://github.com/GaParmar/img2img-turbo/blob/86f54146590ffb4543c8cf85b5a36657da670924/LICENSE",
+    "module_sha256": {
+      "cyclegan_turbo.py": "500bed80210d036275ea8dfe0173798ba75c05a2a671fe8ac2523d35fade8a2d",
+      "model.py": "4a6689298d6728a3563755adfd80c7deca3033bba2f579cc902a758c63459e00"
+    }
+  },
+  "base_model": {
+    "id": "stabilityai/sd-turbo",
+    "revision": "b261bac6fd2cf515557d5d0707481eafa0485ec2",
+    "pretrained": true,
+    "task_adapters": "Fresh task initialization with UNet LoRA and two directional VAE LoRA/skip paths",
+    "license_name": "Stability AI Community License Agreement",
+    "license_date": "2024-07-05",
+    "license_url": "https://huggingface.co/stabilityai/sd-turbo/blob/b261bac6fd2cf515557d5d0707481eafa0485ec2/LICENSE.md",
+    "model_card_url": "https://huggingface.co/stabilityai/sd-turbo/blob/b261bac6fd2cf515557d5d0707481eafa0485ec2/README.md",
+    "weights_in_repository": false
+  },
+  "dependencies": {
+    "torch": "2.3.1+cu121",
+    "torchvision": "0.18.1+cu121",
+    "diffusers": "0.25.1",
+    "transformers": "4.35.2",
+    "accelerate": "0.25.0",
+    "peft": "0.7.1",
+    "huggingface-hub": "0.20.3",
+    "vision-aided-loss": "0.1.0",
+    "lpips": "0.1.4"
+  },
+  "cohort": {
+    "public_lock": "../data/cohort-lock.json",
+    "prepared_manifest_sha256": "49235ff07dbbf10fa19438fd60ea21bd9f8e9015945f81abe9cc8fe8caf7bb30",
+    "available_train_synthetic": 3176,
+    "available_train_real": 91,
+    "pilot_unique_train_synthetic": 250,
+    "pilot_train_synthetic_parents": 196,
+    "pilot_unique_train_real": 91,
+    "pilot_train_real_parents": 27,
+    "validation_synthetic": 100,
+    "validation_synthetic_families": 50,
+    "validation_visible_divot_crops": 40,
+    "validation_real": 34,
+    "validation_real_parents": 18,
+    "training_validation_parent_overlap": 0,
+    "native_width_height": [
+      400,
+      400
+    ],
+    "batch_size": 1,
+    "resize": false,
+    "target_RGB": "Original lens-rectified RGB before deblurring",
+    "training_mask_reads": 0,
+    "reserved_test_used": false
+  },
+  "schedule": {
+    "global_updates_retained": 250,
+    "retained_generator_steps": 750,
+    "retained_discriminator_steps": 500,
+    "global_update_calls_logged": 254,
+    "discarded_recomputed_steps": [
+      101,
+      102,
+      103,
+      104
+    ],
+    "source_draws_per_unique_crop": 1,
+    "real_draw_count_distribution": {
+      "2_visits": 23,
+      "3_visits": 68
+    },
+    "source": "First 250 draws of the shared CUT-family 20000-update schedule, remapped into first-visit cache order",
+    "source_plan_sha256": "dca3785e7c427cc0fa6d6b012ea20a5fef4ee1234e86c34335127eb3f338e42a",
+    "full_schedule_digest": "f2710336ac4ee5d1fb430ffa9c94a4f2068a6057bf31c9d87ca482290e25f8b8",
+    "prefix_digest": "d4050ea96c47aaa7780b5beaf43c4c726c699816c1bbce81047fd1d09823dfd8",
+    "staged_schedule_file_sha256": "c3bfaa5e3ede8ef3edd09d560d62e6b776d2588024c538f0e72e370f9ddd4f76",
+    "public_replay": "python -m turfgrass_sim2real.schedules cyclegan-turbo --turbo-cache-order --output <NEW_SCHEDULE_JSON>",
+    "augmentations": "Frozen independently sampled horizontal and vertical flips for A and B",
+    "training_seed": 20261116,
+    "export_seed": 7733100
+  },
+  "training": {
+    "model_description": "CycleGAN-Turbo, one-step SD-Turbo + LoRA and learned VAE skips",
+    "pretrained_frozen_base_with_trainable_adapters": true,
+    "trainable_generator_parameters": 10892752,
+    "unet_lora_rank": 8,
+    "vae_lora_rank": 4,
+    "optimized_weight_dtype": "float32",
+    "autocast": "bfloat16",
+    "gradient_scaler_enabled": false,
+    "optimizer": "AdamW",
+    "learning_rate": 1e-05,
+    "learning_rate_schedule": "constant",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "weight_decay": 0.01,
+    "epsilon": 1e-08,
+    "gradient_clip_norm": 10.0,
+    "per_global_update": {
+      "generator_optimizer_steps": 3,
+      "discriminator_optimizer_steps": 2
+    },
+    "objective_weights": {
+      "gan": 0.5,
+      "cycle_l1": 1.0,
+      "cycle_lpips": 10.0,
+      "identity_l1": 1.0,
+      "identity_lpips": 1.0,
+      "divot_teacher": 0.0
+    },
+    "discriminator_loss_factor_per_direction": 0.25,
+    "discriminator": "Two vision-aided CLIP multilevel_sigmoid discriminators with frozen CV encoders",
+    "perceptual_network": "Frozen VGG LPIPS",
+    "source_prompt": "a computer rendered image of golf course turfgrass, viewed straight down",
+    "target_prompt": "a photograph of golf course turfgrass, viewed straight down",
+    "diffusion_timestep": 999,
+    "divot_preservation_loss": false,
+    "native_attention": "PyTorch SDPA",
+    "unet_gradient_checkpointing": true,
+    "vae_nonreentrant_block_checkpointing": true,
+    "checkpointed_vae_blocks": 20,
+    "cuda_allocator_fraction": 0.75,
+    "final_phase_scheduled_rest_seconds": 0.0,
+    "original_paced_rest_seconds": null,
+    "original_paced_rest_note": "The original scheduled rest amount is not recorded in the archived protocol.",
+    "numerical_deviations_from_upstream": [
+      "Directional losses backpropagated sequentially and accumulated before each original optimizer step; floating point summation order differs.",
+      "Adversarial directional forward order is A-to-B then B-to-A, whereas upstream constructs B-to-A then A-to-B. Posterior latent and discriminator augmentation RNG draws therefore occur in a different order; this is not a bit-exact upstream training replay.",
+      "BF16/FP16 autocast if selected; official train script hardcodes FP32. All optimized weights remain FP32.",
+      "UNet LoRA rank8 rather than training-parser default128; this is an explicitly smaller-capacity pretrained pilot.",
+      "Fixed text embeddings computed once in CPU FP32 then transferred to GPU and released before generator loading.",
+      "Duplicate optimizer parameter identities removed: 18 (upstream conv_in LoRA can be listed twice).",
+      "Parameters excluded from upstream optimizer are explicitly frozen to prevent unused gradient accumulation.",
+      "Batch1 unchanged400x400, fixed shared schedule and H/V flips instead of upstream random loader; no image resizing.",
+      "No FID/DINO training-side evaluation, remote logging, source compositing or colour correction.",
+      "PyTorch native SDPA attention and UNet gradient checkpointing when enabled; no xformers.",
+      "Additional nonreentrant VAE down/mid/up block activation checkpointing with RNG preservation when enabled. Whole custom encoder/decoder wrappers are not checkpointed because they mutate skip attributes. FP32 weights and400px inputs are unchanged.",
+      "CUDA caching-allocator memory capped at 0.75 of dedicated VRAM, with a physical-VRAM preflight gate, to prohibit Windows host-memory oversubscription.",
+      "Checkpoint includes every optimized parameter including conv_in, D decoder buffers, optimizers and RNG; frozen pretrained weights are external hashable assets."
+    ]
+  },
+  "pause_resume": {
+    "first_completion_status": "interrupted_at_update_boundary",
+    "first_completed_update": 104,
+    "restored_durable_update": 100,
+    "restored_checkpoint_sha256": "d57bb6a18fa8a4ba3f8c3d872a18ffbb284b54e71fc64015a79094f8c9c4ca9b",
+    "final_completed_update": 250,
+    "final_checkpoint_sha256": "3cf8bf9eb40f27b2a17087ae443d97fffa111729ed96f23f702898808c70405a",
+    "restore_state": [
+      "all optimized generator parameters including conv_in",
+      "discriminator decoder parameters and buffers",
+      "generator and discriminator AdamW states",
+      "Python NumPy CPU and CUDA RNG state",
+      "scaler state when present"
+    ],
+    "restore_checks": [
+      "checkpoint byte hash",
+      "latest durable receipt",
+      "input manifest pins",
+      "step",
+      "UNet and VAE rank",
+      "precision",
+      "training and export seed",
+      "learning rate"
+    ],
+    "original_driver_sha256": "c9fcd1573e5e35659874e86aff9f5f0f15342bbaf07ee270f356ebb64941a67e",
+    "resumed_driver_sha256": "51842f988935b63c54b3d17af3bc5409e50947ede5d5d02f92d6a1783ec45e0a",
+    "note": "The archived driver revision changed between phases. The final protocol records zero scheduled idle time. Both historic source versions were not available for a direct code comparison. This was checkpoint restoration at100 after a clean stop at104, not continuation from an in-memory update104 state."
+  },
+  "evaluation": {
+    "updates": [
+      0,
+      100,
+      250
+    ],
+    "exports": {
+      "0": {
+        "artifact": "run/raw_outputs/step_00000/manifest.json",
+        "sha256": "60061334ebc86c67f535c3361e4c2b4437f1e66c933755d1206a341a399b690c",
+        "outputs": 100,
+        "native_width_height": [
+          400,
+          400
+        ]
+      },
+      "100": {
+        "artifact": "run/raw_outputs/step_00100/manifest.json",
+        "sha256": "b77bfb6aed13c282e130ec46773474b4530d80b0420693caf55be019ecb3e37e",
+        "outputs": 100,
+        "native_width_height": [
+          400,
+          400
+        ]
+      },
+      "250": {
+        "artifact": "run/raw_outputs/step_00250/manifest.json",
+        "sha256": "cc67db698d227e32d2df4bbf428867260ea652abbf77075c2ae2913566c08b18",
+        "outputs": 100,
+        "native_width_height": [
+          400,
+          400
+        ]
+      }
+    },
+    "raw_outputs": "Nearest-integer conversion from [-1,1] to uint8 and range clamp only",
+    "postprocessing": false,
+    "source_pixel_compositing": false,
+    "inference_rng_isolated_from_training": true,
+    "source_eval_mask_use": "Posthoc appearance proxies only, not a training input",
+    "fixed_kernel_mmd": {
+      "source_count": 100,
+      "real_count": 34,
+      "features": {
+        "backbone": 768,
+        "head5": 256,
+        "head6": 256
+      },
+      "L2_normalised": true,
+      "kernel": "exp(-squared_distance/(2*sigma_squared))",
+      "sigma_squared": {
+        "backbone": 0.589497623814428,
+        "head5": 0.5353032131703162,
+        "head6": 0.44070733927852923
+      },
+      "bandwidth_fit": "Median squared distance over the unchanged source and real references only",
+      "baseline_backbone_mmd_squared": 0.6926401062655182
+    },
+    "results": [
+      {
+        "updates": 0,
+        "backbone_fixed_kernel_mmd_squared": 0.7273780601108856,
+        "head5_fixed_kernel_mmd_squared": 0.5313698893356658,
+        "head6_fixed_kernel_mmd_squared": 0.6294657772101004,
+        "divot_rgb_mae_rgb255": 52.914268487341225,
+        "divot_boundary_gradient_cosine": -0.33658522287372344,
+        "divot_contrast_retention_ratio": 0.8336092084646225,
+        "grass_edge_strength_retention_ratio": 0.3633022791147232,
+        "magenta_tail_percent": 0.0,
+        "circa_balanced34_per_domain": {
+          "auc": 1.0,
+          "proxy_a_distance": 2.0,
+          "knn_mix": 0.0,
+          "knn_domain_accuracy": 1.0,
+          "dino_frechet": 673.1638034818459,
+          "circa_mmd_squared": 0.7485580959409038
+        }
+      },
+      {
+        "updates": 100,
+        "backbone_fixed_kernel_mmd_squared": 0.6818501598890845,
+        "head5_fixed_kernel_mmd_squared": 0.5450481727756951,
+        "head6_fixed_kernel_mmd_squared": 0.670771216479803,
+        "divot_rgb_mae_rgb255": 52.35434984103549,
+        "divot_boundary_gradient_cosine": -0.31401155376846557,
+        "divot_contrast_retention_ratio": 0.5591886594891549,
+        "grass_edge_strength_retention_ratio": 0.21843887612223625,
+        "magenta_tail_percent": 0.0018375574675455763,
+        "circa_balanced34_per_domain": {
+          "auc": 1.0,
+          "proxy_a_distance": 2.0,
+          "knn_mix": 0.0,
+          "knn_domain_accuracy": 1.0,
+          "dino_frechet": 646.8835211984581,
+          "circa_mmd_squared": 0.7326118141026673
+        }
+      },
+      {
+        "updates": 250,
+        "backbone_fixed_kernel_mmd_squared": 0.3908928776606104,
+        "head5_fixed_kernel_mmd_squared": 0.3350470453583465,
+        "head6_fixed_kernel_mmd_squared": 0.4651971781760992,
+        "divot_rgb_mae_rgb255": 39.4925514935271,
+        "divot_boundary_gradient_cosine": 0.12042063591929039,
+        "divot_contrast_retention_ratio": 0.43529608882963655,
+        "grass_edge_strength_retention_ratio": 0.20760633245110513,
+        "magenta_tail_percent": 0.0,
+        "circa_balanced34_per_domain": {
+          "auc": 1.0,
+          "proxy_a_distance": 2.0,
+          "knn_mix": 0.004411764705882353,
+          "knn_domain_accuracy": 1.0,
+          "dino_frechet": 378.6975129454646,
+          "circa_mmd_squared": 0.516469164814695
+        }
+      }
+    ],
+    "interpretation": "Lower embedding gap did not establish divot preservation. At250 the boundary-gradient cosine was0.1204 and divot contrast retained about43.5percent. This short pretrained pilot is not equivalent to the25000-update runs or a convergence study. No downstream real divot segmentation score was produced by this trial.",
+    "circa_comparison_note": "CIRCA-style metrics use a separate balanced34-per-domain selection and per-comparison RBF bandwidth. They must not be mixed with the100-versus34 fixed-kernel MMD."
+  },
+  "objective_extraction": {
+    "path": "src/turfgrass_sim2real/turbo_objective.py",
+    "sha256": "47b3854c92684e9ae197a00b7b92566ca7cf9989a089aaea99738af85c143389",
+    "local_author_runner_artifact": "cyclegan_turbo_trial_20261116/run_trial.py",
+    "local_author_runner_sha256": "7ed57a0f11514fec70f3e546ea5d27557a8f9182dd0a0a472030a246117bb127",
+    "first_party_only": true,
+    "third_party_code_vendored": false,
+    "model_builder_included": false,
+    "standalone_training_cli": false,
+    "AST_body_parity_verified": {
+      "finite_backward": "b63b35584b202d66e400e0128c81781a2807fbc5b40c2b9f30bbdb2097e818e1",
+      "clear_skip_activations": "4820fe26441c04275b465d9b690841d598a2f0f4030b0dfac4659c7c085a4426",
+      "optimizer_step": "da8ac7ed3a7b57aad5d20dba22355885276d573c4fdb09777da8c47e6de4b590",
+      "train_update": "b7ae1be847a95673b813ac838789443e9a8514175d4abf970ead24adacfb536b"
+    },
+    "verification": "Python compilation and exact AST equality of the four computational bodies after removing the added lazy Torch imports. No Torch import, model, image decoding, or GPU execution in this extraction check."
+  },
+  "provenance": {
+    "artifact_namespace": "cyclegan_turbo_native400_20261208",
+    "pins": {
+      "inputs/setup_provenance.json": {
+        "artifact": "inputs/setup_provenance.json",
+        "sha256": "09ce6af4ec25fb0da19c54b7b3599d4688657c2fc274c02fe8f73ecaceaabbe1"
+      },
+      "inputs/data_manifest.json": {
+        "artifact": "inputs/data_manifest.json",
+        "sha256": "43e8c931867a24d79aa23bd6264cf8e6825f9ca52894491636928bd21c851fd0"
+      },
+      "inputs/step_schedule.json": {
+        "artifact": "inputs/step_schedule.json",
+        "sha256": "c3bfaa5e3ede8ef3edd09d560d62e6b776d2588024c538f0e72e370f9ddd4f76"
+      },
+      "inputs/validation_manifest.json": {
+        "artifact": "inputs/validation_manifest.json",
+        "sha256": "59e179d65e19d31caa416deeff6ca40ddb309e826957fe82a0e6e4e95aaf5763"
+      },
+      "run/protocol.json": {
+        "artifact": "run/protocol.json",
+        "sha256": "ac6fab298d1780e9ce7ddd48366b70c9784a269a4e10bb32a3cd5dfcb7af4df1"
+      },
+      "run/paced_protocol.json": {
+        "artifact": "run/paced_protocol.json",
+        "sha256": "85fe41b032b95b33f15c9daff7f95ed2a3fe5a2efd48ae156d0307ba9b3740d9"
+      },
+      "run/completion.json": {
+        "artifact": "run/completion.json",
+        "sha256": "1e65ad4717c2fce5ce2ddb9776e95c7cbd9babb7e17908b61fe9e22ec104eaa0"
+      },
+      "run/paced_completion.json": {
+        "artifact": "run/paced_completion.json",
+        "sha256": "161f54639537a0e08083bfb6057ef16f85506245aadc8c8c745407f568dd0b2c"
+      },
+      "review/metrics.json": {
+        "artifact": "review/metrics.json",
+        "sha256": "57639d40154157651a347daa290676c12e99fa901c0ce28160f1e0bc9a9c2a9e"
+      },
+      "circa_turbo_kpis.json": {
+        "artifact": "circa_turbo_kpis.json",
+        "sha256": "96e566f8960df6d95385daab511a50be4319d427539b673eef8c382ad379f96b"
+      },
+      "run_pilot.py": {
+        "artifact": "run_pilot.py",
+        "sha256": "51842f988935b63c54b3d17af3bc5409e50947ede5d5d02f92d6a1783ec45e0a"
+      },
+      "prepare_pilot.py": {
+        "artifact": "prepare_pilot.py",
+        "sha256": "7983fe75d4c0d5ab4bad466f2379a70f9fb7dbef1ede47ae424e3c2fed446fff"
+      },
+      "review_pilot.py": {
+        "artifact": "review_pilot.py",
+        "sha256": "71ebb7818737bf2ee433f7a1e2427a1a3e0f4205f5cbc66ad9ef86f309cdd796"
+      },
+      "score_circa_turbo.py": {
+        "artifact": "score_circa_turbo.py",
+        "sha256": "49970f18d001957399904e0c4b9853247ed5d3fe0f26beb85cab2365f3c249c6"
+      }
+    },
+    "legacy_setup_provenance_sha256": "beb0812910534ac5a66f7a08198c7a05fc1d7b73648c5dd80ca51b2294988511",
+    "legacy_trial_plan_sha256": "35e7bcccc4b614f3e08ebb75657cd9c40d36a72befff5b83be3390add9a06ab7",
+    "verification": {
+      "manifests_and_local_sources_rehashed": true,
+      "checkpoint100_and250_rehashed": true,
+      "schedule_regenerated_and_equal": true,
+      "public_cohort_RGB_pixel_digests_match_staged_order": true,
+      "checkpoint_export_counts_checked": true,
+      "append_only_loss_step_counts_checked": true,
+      "all_training_images_redecoded_in_this_documentation_check": false
+    }
+  },
+  "replay_limits": [
+    "The public repository includes the objective and deterministic schedule but not the historical end-to-end CUDA driver or private RGB/mask/weight assets.",
+    "The archived driver enforces a private cache layout and imports a separate local author runner. A path adapter and equivalent model builder are required outside that original package.",
+    "Original byte hashes identify private path-bearing manifests. Portable remapping changes those manifest bytes while preserving IDs, order and encoded/decoded media hashes.",
+    "The original paced sleep interval was not preserved. The final zero-rest recipe and checkpoint restore are recorded.",
+    "Seeds and preserved RNG do not promise bit-exact results on other hardware or dependency versions.",
+    "The exact upstream and base model revisions, CLIP and LPIPS dependencies and their applicable terms remain external prerequisites."
+  ],
+  "replay_command": {
+    "kind": "External historical author-run-package final zero-rest recipe with path placeholders",
+    "argv": [
+      "python",
+      "<PRIVATE_RUN_PACKAGE>/run_pilot.py",
+      "--steps",
+      "250",
+      "--max-seconds",
+      "3600",
+      "--data-manifest",
+      "<PRIVATE_RUN_PACKAGE>/inputs/data_manifest.json",
+      "--schedule",
+      "<PRIVATE_RUN_PACKAGE>/inputs/step_schedule.json",
+      "--validation-manifest",
+      "<PRIVATE_RUN_PACKAGE>/inputs/validation_manifest.json",
+      "--upstream",
+      "<UPSTREAM_CHECKOUT>",
+      "--output-dir",
+      "<PRIVATE_RUN_PACKAGE>/run",
+      "--hf-home",
+      "<HF_CACHE>",
+      "--torch-home",
+      "<TORCH_CACHE>",
+      "--rank-unet",
+      "8",
+      "--rank-vae",
+      "4",
+      "--precision",
+      "bf16",
+      "--gradient-checkpointing",
+      "--vae-block-checkpointing",
+      "--cuda-memory-fraction",
+      "0.75",
+      "--learning-rate",
+      "1e-5",
+      "--seed",
+      "20261116",
+      "--export-seed",
+      "7733100",
+      "--prompt-a",
+      "a computer rendered image of golf course turfgrass, viewed straight down",
+      "--prompt-b",
+      "a photograph of golf course turfgrass, viewed straight down",
+      "--minimum-free-gib",
+      "3",
+      "--temperature-stop",
+      "80",
+      "--temperature-pause",
+      "74",
+      "--temperature-resume",
+      "65",
+      "--minimum-rest",
+      "0"
+    ],
+    "historical_restart_extra_argv": [
+      "--resume",
+      "<PRIVATE_RUN_PACKAGE>/run/checkpoints/step_00100.pt"
+    ],
+    "latest_checkpoint_receipt_must_match_requested_checkpoint": true,
+    "included_executable": false
+  }
+}

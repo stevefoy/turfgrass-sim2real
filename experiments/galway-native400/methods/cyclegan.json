@@ -1,0 +1,173 @@
+{
+  "schema": "turfgrass_sim2real.method_audit/v1",
+  "audit_date": "2026-12-08",
+  "status": "completed_qualified_25000_updates",
+  "data": {
+    "native_RGB_size": [
+      400,
+      400
+    ],
+    "RGB_normalization": "float32 uint8 /127.5 -1; no crop resize or sharpening in these trainers",
+    "train_synthetic": 3176,
+    "train_real": 91,
+    "development_val_synthetic": 100,
+    "development_val_real": 34,
+    "training_manifest_sha256": "49235ff07dbbf10fa19438fd60ea21bd9f8e9015945f81abe9cc8fe8caf7bb30",
+    "pairing": "unpaired domains; family/parent separated TRAIN versus development VAL",
+    "target": "original rectified Galway RGB, not Restormer-deblurred targets",
+    "NDVI_used_in_training": false,
+    "TEST_pixels_used_in_training": false
+  },
+  "batch_size": 1,
+  "global_updates": 25000,
+  "pretrained_or_LoRA": false,
+  "trainable_rank": "not applicable; complete convolutional networks trained",
+  "optimizer": {
+    "name": "Adam",
+    "betas": [
+      0.5,
+      0.999
+    ],
+    "weight_decay": 0
+  },
+  "export": {
+    "domain": "synthetic to real",
+    "count": 100,
+    "size": [
+      400,
+      400
+    ],
+    "source_pixels_replaced": false,
+    "postprocessing": "tanh [-1,1] -> round(clip((value+1)*127.5,0,255)) uint8 PNG only"
+  },
+  "shared_continuation": {
+    "start_step": 20000,
+    "end_step": 25000,
+    "shuffle_seed": 20261207,
+    "schedule_sha256": "849a731631419ebf6f06057af408c38ed377110bd8cf609d5134346a2d950523",
+    "bridge_plan_sha256": "14fc9658b616b0eee2a30c9e7e8baf9405b5156d3d79dd8d1c3850883f27e471",
+    "scope": "external source/target indices and four independent H/V flip flags only"
+  },
+  "replay_limits": [
+    "One run per method, not a multi-seed estimate. 25000 means global sample updates, not epochs or convergence.",
+    "Equal final update counts and a shared cohort do not equal matched architectures, compute, losses, initialization, numerical precision or complete learning-rate histories.",
+    "All four share only the external 20000-to-25000 source/target index and horizontal/vertical flip schedule. CUT/FastCUT/MANGO additionally share the 0-to-20000 external schedule.",
+    "Development validation was repeatedly inspected during the research. It is not a new independent test and cannot establish downstream real-divot segmentation utility.",
+    "Raw exports have no mask compositing, retained-soil replacement, sharpening or colour repair. Preservation is not guaranteed.",
+    "Private images, checkpoints, archived workstation orchestration and CUDA environment are not distributed. Published helpers and audit metadata are not a complete one-command retraining system.",
+    "Git revisions below were observed during the publication audit; the original plans bind exact source-file SHA256 rather than recording a Git revision. File pins take precedence if a checkout differs.",
+    "Byte-identical GPU replay across different hardware/software is not promised."
+  ],
+  "method": "cyclegan",
+  "variant": "raw_divot_constrained",
+  "upstream": {
+    "paper": "https://arxiv.org/abs/1703.10593",
+    "title": "Unpaired Image-to-Image Translation using Cycle-Consistent Adversarial Networks",
+    "authors": [
+      "Jun-Yan Zhu",
+      "Taesung Park",
+      "Phillip Isola",
+      "Alexei A. Efros"
+    ],
+    "year": 2017,
+    "author_repository": "https://github.com/junyanz/pytorch-CycleGAN-and-pix2pix",
+    "checkout_revision_observed_2026_12_08": "6c2d18723975162482b91a709144bd785f709375",
+    "license": "No LICENSE/NOTICE/COPYING file found in the audited implementation HEAD; permission not inferred from the official paper repository license",
+    "architecture_attribution": "Architecture file headers credit Aladdin Persson. No third-party implementation is vendored here.",
+    "working_tree_note": "Training files modified locally; archived source pins below define the actual run.",
+    "implementation": "private local checkout; no private repository name or URL published"
+  },
+  "architecture": {
+    "G_AB": "synthetic to real;64/128/256 channels, two stride2 convolutions,9 residual blocks, two transpose-convolution upsamplers,7x7 input/output convolutions, instance norm and tanh",
+    "G_BA": "same architecture, reverse direction",
+    "D_A_D_B": "two70-pixel receptive-field PatchGANs,64/128/256/512 channels;400input gives48x48 linear scores",
+    "sigmoid": "Architecture forward sigmoid bypassed by calling model(initial(x)) in the training worker",
+    "initialization": "saved shared random weights; convolution normal(0,0.02), zero bias; seed20261114"
+  },
+  "losses": {
+    "adversarial": "mean((D_B(G_AB(A))-1)^2) + mean((D_A(G_BA(B))-1)^2)",
+    "cycle": "10*(mean_abs(G_BA(G_AB(A))-A)+mean_abs(G_AB(G_BA(B))-B))",
+    "identity": "5*(mean_abs(G_BA(A)-A)+mean_abs(G_AB(B)-B))",
+    "preservation": "10*masked_RGB_L1(G_AB(A),A,C) +5*masked_signed_Sobel_L1(G_AB(A),A,E)",
+    "RGB_support_C": "dilate(P,OpenCV ellipse7x7) intersect V",
+    "Sobel_support_E": "(dilate(P,ellipse11x11) and not erode(P,ellipse11x11)) intersect V",
+    "mask_note": "P=visible cavity; V=valid labels. Invalid fringe is excluded. No P|~V substitution.",
+    "masked_denominator": "max(1,sum(mask)*number_of_channels); Sobel has2 channels",
+    "Sobel": "Rec.601 luma0.299/0.587/0.114; signed3x3 horizontal/vertical kernels divided8; reflection pad1",
+    "D": "0.5*(LSrealA+LSfakeA+LSrealB+LSfakeB); linear scores, detached50-image replay pools",
+    "hard_pixel_lock": false,
+    "identity_is_soft": true
+  },
+  "learning_rate_zero_based_index": [
+    {
+      "index": "0..4999",
+      "joint_G_and_joint_D": 0.0002
+    },
+    {
+      "index": "5000..9999",
+      "joint_G_and_joint_D": "0.0002*max(0.01,(10000-index)/5000)"
+    },
+    {
+      "index": "10000..10499",
+      "joint_G_and_joint_D": "2e-6+((index-10000)/500)*8e-6"
+    },
+    {
+      "index": "10500..17499",
+      "joint_G_and_joint_D": 1e-05
+    },
+    {
+      "index": "17500..19999",
+      "joint_G_and_joint_D": "2e-6+((19999-index)/2499)*8e-6"
+    },
+    {
+      "index": "20000..20499",
+      "joint_G_and_joint_D": "2e-6+((index-20000)/500)*8e-6"
+    },
+    {
+      "index": "20500..24999",
+      "joint_G_and_joint_D": 1e-05
+    }
+  ],
+  "sampling": {
+    "initial_seed": 20261114,
+    "continuation_10000_20000_shuffle_seed": 20261206,
+    "continuation_20000_25000_shuffle_seed": 20261207,
+    "order": "independent repeated source/target permutations per stage; independent source/target H/V flips; masks follow source flips"
+  },
+  "precision": {
+    "torch": "2.5.1+cu121",
+    "CUDA_build": "12.1",
+    "arithmetic": "CUDA AMP float16 with separate G/D GradScalers",
+    "TF32": false,
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": true,
+    "zero_skipped_updates_final_segment": true
+  },
+  "resume": {
+    "state": "both generators, both discriminators, joint G/D Adam states, both AMP scalers, both50-image replay pools and Python/NumPy/Torch/CUDA RNG",
+    "checkpoint_every_updates": 100,
+    "initial_checkpoint_sha256": "e777e3a1640b78809501ae0666e8d84bb5f3f7c17e8fa9410b7708337f90659b",
+    "parent_20000_checkpoint_sha256": "73dcae0f3d6f57e5e7e725360deb41d1762715977a6ea3c7e56f37b23f536379"
+  },
+  "pins": {
+    "original_plan_sha256": "64f7da086243ecafe1b6d65f57532e90cbdc8c993312876e6cd0e9bfc4e238b9",
+    "source_files": {
+      "run_highres.py": "f1e5e77b470d6377ff0777f6c18d9e6e2bff787afc8cfc1633366243423c962c",
+      "run_factorial.py": "5f4d6d1585c638c03bd2b9de83ef6c5acc6df0d0d65fa4dcddf3b432689c88b5",
+      "run_trial.py": "18ad3b650ac9c9a7328bb82446a04e068650a1b485fba0d656237402e3f7dcdb",
+      "config.json": "9ae6d9b89ccbd72b5e15f7fbefffaf82d20def58a70f33f939c066d1bcbc0526",
+      "generator_model.py": "1e1f08edaef38f64567c81fb7fd15a7c9c2c7a049549a786a975e06d5d2f9091",
+      "discriminator_model.py": "7c2025f7d99aa7fdb90c409c700f07ecd6b92950c453e6fd7deb81597a318eaf",
+      "extend_highres.py": "356668d496a1ad2b238a80bad44f6a197b43b5bf9a9485621426035aae37a1da",
+      "extend_to_30000.py": "ff70e601c259959474214707a87db82719b361afecea80b47f8e6c68fb180dfe"
+    },
+    "artifacts": {
+      "receipt_alias": "cyclegan/extension_30000/segments/step_25000.json",
+      "receipt_sha256": "fa1998d0dc39440611bc1f23c8e6a011c701e078e4a1666e05f9dddcd992c9e0",
+      "checkpoint_alias": "cyclegan/extension_30000/state/step_25000_training.pt",
+      "checkpoint_sha256": "7537f183a8669bc59db5676bc35692b9f1a4948d1571112f4adae54d3da4ff11",
+      "exports_alias": "cyclegan/extension_30000/raw_validation/step_25000/exports.json",
+      "export_manifest_sha256": "0e938e01758fb5f53df94e8eb9406c7f6f518d0253560b0587ab16d17d269a4d"
+    }
+  }
+}

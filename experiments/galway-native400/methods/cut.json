@@ -1,0 +1,175 @@
+{
+  "schema": "turfgrass_sim2real.method_audit/v1",
+  "audit_date": "2026-12-08",
+  "status": "completed_qualified_25000_updates",
+  "data": {
+    "native_RGB_size": [
+      400,
+      400
+    ],
+    "RGB_normalization": "float32 uint8 /127.5 -1; no crop resize or sharpening in these trainers",
+    "train_synthetic": 3176,
+    "train_real": 91,
+    "development_val_synthetic": 100,
+    "development_val_real": 34,
+    "training_manifest_sha256": "49235ff07dbbf10fa19438fd60ea21bd9f8e9015945f81abe9cc8fe8caf7bb30",
+    "pairing": "unpaired domains; family/parent separated TRAIN versus development VAL",
+    "target": "original rectified Galway RGB, not Restormer-deblurred targets",
+    "NDVI_used_in_training": false,
+    "TEST_pixels_used_in_training": false
+  },
+  "batch_size": 1,
+  "global_updates": 25000,
+  "pretrained_or_LoRA": false,
+  "trainable_rank": "not applicable; complete convolutional networks trained",
+  "optimizer": {
+    "name": "Adam",
+    "betas": [
+      0.5,
+      0.999
+    ],
+    "weight_decay": 0
+  },
+  "export": {
+    "domain": "synthetic to real",
+    "count": 100,
+    "size": [
+      400,
+      400
+    ],
+    "source_pixels_replaced": false,
+    "postprocessing": "tanh [-1,1] -> round(clip((value+1)*127.5,0,255)) uint8 PNG only"
+  },
+  "shared_continuation": {
+    "start_step": 20000,
+    "end_step": 25000,
+    "shuffle_seed": 20261207,
+    "schedule_sha256": "849a731631419ebf6f06057af408c38ed377110bd8cf609d5134346a2d950523",
+    "bridge_plan_sha256": "14fc9658b616b0eee2a30c9e7e8baf9405b5156d3d79dd8d1c3850883f27e471",
+    "scope": "external source/target indices and four independent H/V flip flags only"
+  },
+  "replay_limits": [
+    "One run per method, not a multi-seed estimate. 25000 means global sample updates, not epochs or convergence.",
+    "Equal final update counts and a shared cohort do not equal matched architectures, compute, losses, initialization, numerical precision or complete learning-rate histories.",
+    "All four share only the external 20000-to-25000 source/target index and horizontal/vertical flip schedule. CUT/FastCUT/MANGO additionally share the 0-to-20000 external schedule.",
+    "Development validation was repeatedly inspected during the research. It is not a new independent test and cannot establish downstream real-divot segmentation utility.",
+    "Raw exports have no mask compositing, retained-soil replacement, sharpening or colour repair. Preservation is not guaranteed.",
+    "Private images, checkpoints, archived workstation orchestration and CUDA environment are not distributed. Published helpers and audit metadata are not a complete one-command retraining system.",
+    "Git revisions below were observed during the publication audit; the original plans bind exact source-file SHA256 rather than recording a Git revision. File pins take precedence if a checkout differs.",
+    "Byte-identical GPU replay across different hardware/software is not promised."
+  ],
+  "method": "cut",
+  "upstream": {
+    "paper": "https://arxiv.org/abs/2007.15651",
+    "authors": [
+      "Taesung Park",
+      "Alexei A. Efros",
+      "Richard Zhang",
+      "Jun-Yan Zhu"
+    ],
+    "title": "Contrastive Learning for Unpaired Image-to-Image Translation",
+    "year": 2020,
+    "author_repository": "https://github.com/taesungp/contrastive-unpaired-translation",
+    "local_fork_remote": "https://github.com/stevefoy/contrastive-unpaired-translation",
+    "checkout_revision_observed_2026_12_08": "b3ac297708dfb6f7589d04662277e53c0d579c27",
+    "revision_url": "https://github.com/stevefoy/contrastive-unpaired-translation/tree/b3ac297708dfb6f7589d04662277e53c0d579c27",
+    "license": "BSD-2-Clause",
+    "license_url": "https://github.com/stevefoy/contrastive-unpaired-translation/blob/b3ac297708dfb6f7589d04662277e53c0d579c27/LICENSE",
+    "license_sha256": "cb70cc65d5b5078a8951e5c8be33cbfa994d584bcaae3212d88eceadb191435b",
+    "working_tree_note": "Non-training files dirty; pinned model/option files are authoritative. Public reachability of the fork commit was not verified."
+  },
+  "architecture": {
+    "G": "one resnet_9blocks, ngf64, instance norm, tanh RGB, no dropout; upstream anti-aliased down/up enabled",
+    "D": "one basic 3-layer PatchGAN, ndf64, instance norm, linear LSGAN scores on full native400 RGB",
+    "F": "five learned two-layer MLP projection heads, output256",
+    "initialization": "Xavier gain0.02; paired CUT/FastCUT G/D/F initial-state fingerprint identical",
+    "lazy_initialization": "one top-left64x64 data-dependent forward/backward, no Adam step; zero gradients and reset seed before training"
+  },
+  "losses": {
+    "GAN": "LSGAN; lambda_GAN1",
+    "NCE_layers": [
+      0,
+      4,
+      8,
+      12,
+      16
+    ],
+    "features_per_layer": 256,
+    "temperature": 0.07,
+    "projection_dimension": 256,
+    "negatives": "within-image; nce_includes_all_negatives_from_minibatch false",
+    "cycle_or_pixel_identity_loss": false,
+    "divot_RGB_or_Sobel_loss": false,
+    "divot_labels_used_in_training": false,
+    "hard_pixel_lock": false,
+    "replay_pool_size": 0,
+    "lambda_NCE": 1,
+    "nce_idt": true,
+    "flip_equivariance": false
+  },
+  "learning_rate_zero_based_index": [
+    {
+      "index": "0..9999",
+      "G_D_F": 0.0002
+    },
+    {
+      "index": "10000..19999",
+      "G_D_F": "0.0002 * min(1,(20000-index)/10000); final2e-8"
+    },
+    {
+      "index": "20000..20499",
+      "G_D_F": "2e-6 + ((index-20000)/500)*8e-6"
+    },
+    {
+      "index": "20500..24999",
+      "G_D_F": 1e-05
+    }
+  ],
+  "precision": {
+    "torch": "2.5.1+cu121",
+    "CUDA_build": "12.1",
+    "arithmetic": "FP32",
+    "TF32": false,
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": true,
+    "CPU_threads": 2
+  },
+  "sampling": {
+    "seed_initial_and_0_20000": 20261206,
+    "external_schedule_0_20000_sha256": "f2710336ac4ee5d1fb430ffa9c94a4f2068a6057bf31c9d87ca482290e25f8b8",
+    "source_and_target": "independent concatenated random permutations; batch1; repeated visits after pool exhaustion",
+    "augmentation": "independent source/target horizontal and vertical flips; no resizing",
+    "extra_model_randomness": "PatchNCE feature sampling"
+  },
+  "pins": {
+    "original_plan_sha256": "dca3785e7c427cc0fa6d6b012ea20a5fef4ee1234e86c34335127eb3f338e42a",
+    "source_files": {
+      "run_overnight.py": "65f1531de79416d47aaad257d193c582dc8eb76aa92fa209412fbd998874ad2f",
+      "cut_common.py": "231220f2fd98344a23b1e141ffac3a9c9abe444310c2dd962fc36c813770a777",
+      "runtime_common.py": "7b93c79b61e21833e32c50cd5c61ed234ae06c8440aa08acce51194064d47ba2",
+      "models/cut_model.py": "7173713536d47d849bd88390312850163d7e8e8977cc2ddeeab64bce76f61961",
+      "models/base_model.py": "35f21f92681f331f72c682930bc6eb4450313e4190bd1c9195e72d438c8b4821",
+      "models/networks.py": "f6b6fdf86a90eb712bbc246378ac4014b0d7aca60b12f4b9ef2c8c54942e3cdf",
+      "models/patchnce.py": "faa9df2fa898343e1b1ca7b04e593597745930769c0ae52d26717d973958a8a4",
+      "options/base_options.py": "3fba9547422453a9e94c0082dc5858720389f2ce7ccc31b0598276e02619abe7",
+      "options/train_options.py": "436df342afebb22a1bac42e2e30db977583f7c821132b7bd7e57ed228f3a855c",
+      "util/util.py": "2a6367620f3a96b0a9bfabc39aa929c848cfa9f6847f6963c0f280b01a771f4a",
+      "train_extension.py": "7356444406127e962f3bcb5d172bda8457fc7f128889de923f023cee1160857b"
+    },
+    "artifacts": {
+      "parent_receipt_sha256": "7ce4678a69b90355429e55449f29d37145ba6a441c3e5990a8c0d0bf570277d8",
+      "parent_checkpoint_sha256": "8ad9d47e9f7e489d10a70d329ed18a91722956b620be87b095dfe48f2f354318",
+      "receipt_sha256": "2c8c506ca37a8a230b6f86e3fa69defcf2d8ec100dc5dffb79ab3e81b79657c7",
+      "checkpoint_sha256": "fab1bc107bf2056faaca253b372612c1aa43d6c5fefe462e799d88f1a27e7946",
+      "export_manifest_sha256": "1037b65f0a710063d0c74e95d66ed5c139971b807ff8cde862841fe9ebd2a8a7",
+      "checkpoint_alias": "cut/checkpoints/step_00025000.pt",
+      "exports_alias": "cut/samples/step_00025000/exports.json",
+      "receipt_alias": "cut/segments/step_00025000.json"
+    }
+  },
+  "resume": {
+    "state": "G,D,F; all three Adam states; Python/NumPy/Torch/CUDA RNG and immutable plan/source/data contract",
+    "checkpoint_every_updates": 100,
+    "final_Adam_step_counters": 25000
+  }
+}

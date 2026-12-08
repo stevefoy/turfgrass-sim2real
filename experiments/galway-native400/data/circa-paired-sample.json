@@ -1,0 +1,621 @@
+{
+  "schema": "turfgrass_sim2real/circa_sample/v1",
+  "n_per_domain": 34,
+  "original_prepared_manifest_sha256": "49235ff07dbbf10fa19438fd60ea21bd9f8e9015945f81abe9cc8fe8caf7bb30",
+  "seed": 20261206,
+  "order": "Synthetic rows 0 to 33, real rows 34 to 67.",
+  "rows": [
+    {
+      "feature_row": 0,
+      "domain": "synthetic",
+      "patch_id": "F0344_SOIL_MUDDY_P01",
+      "group": "F0344",
+      "marked_divot": true,
+      "test_fold": 0,
+      "rgb_sha256": "9ed091f3445832081c11245ac0dc1b7b33abd26052b69efa41aa4b73d6de9c2d"
+    },
+    {
+      "feature_row": 1,
+      "domain": "synthetic",
+      "patch_id": "F0386_SOIL_MUDDY_P01",
+      "group": "F0386",
+      "marked_divot": true,
+      "test_fold": 1,
+      "rgb_sha256": "30ebb2840282a589485ec1beac18ec6fa9c84709fa0645707f281e55e5134aff"
+    },
+    {
+      "feature_row": 2,
+      "domain": "synthetic",
+      "patch_id": "F0296_SOIL_FINE_P06",
+      "group": "F0296",
+      "marked_divot": false,
+      "test_fold": 3,
+      "rgb_sha256": "8ac5341e46bd881fa7b6860ab5c75adbce32e6c71969a4bc14912d13cca5315b"
+    },
+    {
+      "feature_row": 3,
+      "domain": "synthetic",
+      "patch_id": "F0062_SOIL_FINE_P07",
+      "group": "F0062",
+      "marked_divot": false,
+      "test_fold": 2,
+      "rgb_sha256": "34824ec4a94e6f75915872cf62941793b15ce985a26b9d9ee552979fd5b08ddc"
+    },
+    {
+      "feature_row": 4,
+      "domain": "synthetic",
+      "patch_id": "F0441_SOIL_FINE_P02",
+      "group": "F0441",
+      "marked_divot": true,
+      "test_fold": 2,
+      "rgb_sha256": "3c57a8de6e4ab9bb8cdb426d5cb051b22f3051c1bd21cc339d41a0e30080a6c2"
+    },
+    {
+      "feature_row": 5,
+      "domain": "synthetic",
+      "patch_id": "F0418_SOIL_MUDDY_P01",
+      "group": "F0418",
+      "marked_divot": true,
+      "test_fold": 2,
+      "rgb_sha256": "efbcb17810bebf8829d4ea22eb2affb3149e7360686a154091964c8389c4c621"
+    },
+    {
+      "feature_row": 6,
+      "domain": "synthetic",
+      "patch_id": "F0330_SOIL_MUDDY_P02",
+      "group": "F0330",
+      "marked_divot": true,
+      "test_fold": 2,
+      "rgb_sha256": "15427d8151018cb6623b1364348b126163cb0b28bd731a49184b944a9c18de0e"
+    },
+    {
+      "feature_row": 7,
+      "domain": "synthetic",
+      "patch_id": "F0329_SOIL_FINE_P02",
+      "group": "F0329",
+      "marked_divot": true,
+      "test_fold": 4,
+      "rgb_sha256": "8f981483ab606bb84f195f1f0ca86492d36fe33cba218f0b327b26cb67771b94"
+    },
+    {
+      "feature_row": 8,
+      "domain": "synthetic",
+      "patch_id": "F0025_HEALTHY_P08",
+      "group": "F0025",
+      "marked_divot": false,
+      "test_fold": 3,
+      "rgb_sha256": "a7c30a4b48d61bccd4fdc21b2227d5524441a3dfeb89d196b26df636fbd3cf5f"
+    },
+    {
+      "feature_row": 9,
+      "domain": "synthetic",
+      "patch_id": "F0129_SOIL_MUDDY_P02",
+      "group": "F0129",
+      "marked_divot": true,
+      "test_fold": 0,
+      "rgb_sha256": "5fb490b62e7044bd9fa7bd589b9aae6cb57b09a8c37ab16a7b262667834c2abd"
+    },
+    {
+      "feature_row": 10,
+      "domain": "synthetic",
+      "patch_id": "F0457_SOIL_FINE_P02",
+      "group": "F0457",
+      "marked_divot": true,
+      "test_fold": 2,
+      "rgb_sha256": "6d4642dc110c1562109682c7f1de3f0ed8ad26a76db4684b7ebb00bc2f086bf0"
+    },
+    {
+      "feature_row": 11,
+      "domain": "synthetic",
+      "patch_id": "F0021_SOIL_MUDDY_P01",
+      "group": "F0021",
+      "marked_divot": true,
+      "test_fold": 1,
+      "rgb_sha256": "5349f70903360134eb63f8667dd958e1605408590f91b930977098a3f6d58e9f"
+    },
+    {
+      "feature_row": 12,
+      "domain": "synthetic",
+      "patch_id": "F0482_SOIL_MUDDY_P07",
+      "group": "F0482",
+      "marked_divot": false,
+      "test_fold": 1,
+      "rgb_sha256": "8bb8cbcfda81712a891c690b47d405dc315a76a16c4512c52e14efa481f7d54b"
+    },
+    {
+      "feature_row": 13,
+      "domain": "synthetic",
+      "patch_id": "F0198_SOIL_MUDDY_P06",
+      "group": "F0198",
+      "marked_divot": false,
+      "test_fold": 2,
+      "rgb_sha256": "8f7cc7665a7a2882dcff878e7c9c6c948c972b09d5be04ee972f8de232dbe151"
+    },
+    {
+      "feature_row": 14,
+      "domain": "synthetic",
+      "patch_id": "F0416_SOIL_MUDDY_P02",
+      "group": "F0416",
+      "marked_divot": true,
+      "test_fold": 3,
+      "rgb_sha256": "a7e0f707ca595060e69378277d1268a90107493c04a7b8f88b3d04997f59d0ce"
+    },
+    {
+      "feature_row": 15,
+      "domain": "synthetic",
+      "patch_id": "F0443_SOIL_FINE_P01",
+      "group": "F0443",
+      "marked_divot": true,
+      "test_fold": 3,
+      "rgb_sha256": "9e49495fdbb126f3fc096550517750af7457000afeeb4ebe2e69ac1ac4aad7a2"
+    },
+    {
+      "feature_row": 16,
+      "domain": "synthetic",
+      "patch_id": "F0271_HEALTHY_P02",
+      "group": "F0271",
+      "marked_divot": false,
+      "test_fold": 3,
+      "rgb_sha256": "0961ac3f9bfc39826277c5548c98cf0942e645ea2b1078894d62ea708c387c99"
+    },
+    {
+      "feature_row": 17,
+      "domain": "synthetic",
+      "patch_id": "F0041_SOIL_FINE_P02",
+      "group": "F0041",
+      "marked_divot": true,
+      "test_fold": 1,
+      "rgb_sha256": "61800bf5571a9ac2d7674dad7dfc7b5998d2778a9bb173779d5700e4a5b72026"
+    },
+    {
+      "feature_row": 18,
+      "domain": "synthetic",
+      "patch_id": "F0444_SOIL_MUDDY_P01",
+      "group": "F0444",
+      "marked_divot": true,
+      "test_fold": 4,
+      "rgb_sha256": "cbdf76d08c99afb3bc9356d07d96354c3ad4670a906204cafd48880a7a825f16"
+    },
+    {
+      "feature_row": 19,
+      "domain": "synthetic",
+      "patch_id": "F0484_SOIL_MUDDY_P01",
+      "group": "F0484",
+      "marked_divot": true,
+      "test_fold": 3,
+      "rgb_sha256": "156fbabed783705003adebb69d003f5bdea8a2fe498895ab554011c5138b6d40"
+    },
+    {
+      "feature_row": 20,
+      "domain": "synthetic",
+      "patch_id": "F0203_SOIL_FINE_P02",
+      "group": "F0203",
+      "marked_divot": true,
+      "test_fold": 4,
+      "rgb_sha256": "59bca1825046b5d9e78588bb291487c59fefe1b22067e292427b0c517a9a8999"
+    },
+    {
+      "feature_row": 21,
+      "domain": "synthetic",
+      "patch_id": "F0458_SOIL_MUDDY_P03",
+      "group": "F0458",
+      "marked_divot": false,
+      "test_fold": 0,
+      "rgb_sha256": "ac4a3f7d9dfad89cae8ff11cd99b7c10fa7a62e8742be12185672449fda2545e"
+    },
+    {
+      "feature_row": 22,
+      "domain": "synthetic",
+      "patch_id": "F0265_HEALTHY_P08",
+      "group": "F0265",
+      "marked_divot": false,
+      "test_fold": 1,
+      "rgb_sha256": "999b4f5d33259aff9d6f5512fc832bc3bbd808d8723222fe5f32c4b49e3ad68a"
+    },
+    {
+      "feature_row": 23,
+      "domain": "synthetic",
+      "patch_id": "F0427_SOIL_FINE_P02",
+      "group": "F0427",
+      "marked_divot": true,
+      "test_fold": 4,
+      "rgb_sha256": "1c8c5362d69ad70fb45c43bf5b1798ac732f5f809dd20bb5780ea27d1aa2fa18"
+    },
+    {
+      "feature_row": 24,
+      "domain": "synthetic",
+      "patch_id": "F0220_HEALTHY_P06",
+      "group": "F0220",
+      "marked_divot": false,
+      "test_fold": 4,
+      "rgb_sha256": "2e29b75e0d210027abe15e9a45f07a18e47539d9b7b967a1d46de2e1f1bf057b"
+    },
+    {
+      "feature_row": 25,
+      "domain": "synthetic",
+      "patch_id": "F0114_SOIL_MUDDY_P06",
+      "group": "F0114",
+      "marked_divot": false,
+      "test_fold": 3,
+      "rgb_sha256": "e80036bd6cc8a035fde6d5c27297cc09841263bfb127c1706b2aa0f6f9c13e35"
+    },
+    {
+      "feature_row": 26,
+      "domain": "synthetic",
+      "patch_id": "F0226_HEALTHY_P05",
+      "group": "F0226",
+      "marked_divot": false,
+      "test_fold": 0,
+      "rgb_sha256": "3f8af8912834ca1c1168755280047ab9f36d1b6b4f622aa1741f0c4a4067d204"
+    },
+    {
+      "feature_row": 27,
+      "domain": "synthetic",
+      "patch_id": "F0163_HEALTHY_P01",
+      "group": "F0163",
+      "marked_divot": false,
+      "test_fold": 3,
+      "rgb_sha256": "2363497ba0ed2e0ae40a5b8c939796c99cd77ed30281c02a0b4253d2d7819f13"
+    },
+    {
+      "feature_row": 28,
+      "domain": "synthetic",
+      "patch_id": "F0156_SOIL_MUDDY_P08",
+      "group": "F0156",
+      "marked_divot": false,
+      "test_fold": 1,
+      "rgb_sha256": "5e77ea21f656deefc75ca444d57b6410dfbbca7ca4782106bb62f31e7680d12d"
+    },
+    {
+      "feature_row": 29,
+      "domain": "synthetic",
+      "patch_id": "F0269_SOIL_FINE_P03",
+      "group": "F0269",
+      "marked_divot": false,
+      "test_fold": 0,
+      "rgb_sha256": "24e447a804f2052145fd9dec1c30c6bbb6f900bee3fd1919fd7d7136e1db63f9"
+    },
+    {
+      "feature_row": 30,
+      "domain": "synthetic",
+      "patch_id": "F0255_SOIL_MUDDY_P01",
+      "group": "F0255",
+      "marked_divot": true,
+      "test_fold": 4,
+      "rgb_sha256": "e625511ccb733f3a4ca6badd50291882dc6ea5f9a6712990e53c03b163ecd862"
+    },
+    {
+      "feature_row": 31,
+      "domain": "synthetic",
+      "patch_id": "F0193_HEALTHY_P03",
+      "group": "F0193",
+      "marked_divot": false,
+      "test_fold": 4,
+      "rgb_sha256": "a7d050acc278a99a610d857bc041d638c7de2e7f7399a395fa96c31c1771f947"
+    },
+    {
+      "feature_row": 32,
+      "domain": "synthetic",
+      "patch_id": "F0106_HEALTHY_P07",
+      "group": "F0106",
+      "marked_divot": false,
+      "test_fold": 2,
+      "rgb_sha256": "57c28882c87365648e87a38fc59f3ec78777909b9777eaedbc7029c2965b415d"
+    },
+    {
+      "feature_row": 33,
+      "domain": "synthetic",
+      "patch_id": "F0381_SOIL_FINE_P03",
+      "group": "F0381",
+      "marked_divot": false,
+      "test_fold": 1,
+      "rgb_sha256": "c411896440b2836be5414d8156521a3c1faaf2701be5136c0b30db3438584512"
+    },
+    {
+      "feature_row": 34,
+      "domain": "real",
+      "patch_id": "real-val-000",
+      "group": "capture-028",
+      "marked_divot": false,
+      "test_fold": 0,
+      "rgb_sha256": "ed3150351ec27a6cd0fdeff7559c022a062b0f4542d516f92a72fadd287d51db"
+    },
+    {
+      "feature_row": 35,
+      "domain": "real",
+      "patch_id": "real-val-001",
+      "group": "capture-028",
+      "marked_divot": false,
+      "test_fold": 0,
+      "rgb_sha256": "66d472e78e1c85191f820b6feda8b644039bc3af427e29dfe1be9b30f53648f7"
+    },
+    {
+      "feature_row": 36,
+      "domain": "real",
+      "patch_id": "real-val-002",
+      "group": "capture-031",
+      "marked_divot": false,
+      "test_fold": 3,
+      "rgb_sha256": "9b58f2d1a21c3c94715b0ed030827cd92177d4d513c944a7c793fd45d644fa99"
+    },
+    {
+      "feature_row": 37,
+      "domain": "real",
+      "patch_id": "real-val-003",
+      "group": "capture-031",
+      "marked_divot": false,
+      "test_fold": 3,
+      "rgb_sha256": "71aa46ef803378a0faba2164e0634048adfae37c61f5808648b4cb0c928e0a8f"
+    },
+    {
+      "feature_row": 38,
+      "domain": "real",
+      "patch_id": "real-val-004",
+      "group": "capture-032",
+      "marked_divot": false,
+      "test_fold": 1,
+      "rgb_sha256": "31ca2cb3bb8843e250f1b2c5b3db385e1bf2ff2c9253a64f0b834e5b978acc72"
+    },
+    {
+      "feature_row": 39,
+      "domain": "real",
+      "patch_id": "real-val-005",
+      "group": "capture-032",
+      "marked_divot": false,
+      "test_fold": 1,
+      "rgb_sha256": "23eb03bb10786a317e750b81040e4608bc2f4ff1cbb987c4c9dd7165f6339483"
+    },
+    {
+      "feature_row": 40,
+      "domain": "real",
+      "patch_id": "real-val-006",
+      "group": "capture-035",
+      "marked_divot": false,
+      "test_fold": 4,
+      "rgb_sha256": "1d11f3ef1b3a57343142912c415a899d322939e6b45cbb106c5a031559351490"
+    },
+    {
+      "feature_row": 41,
+      "domain": "real",
+      "patch_id": "real-val-007",
+      "group": "capture-035",
+      "marked_divot": false,
+      "test_fold": 4,
+      "rgb_sha256": "1b68f4631eb6d39e08e2496515e5ba65c15f134ac0378fed628b4dcffb10a6c4"
+    },
+    {
+      "feature_row": 42,
+      "domain": "real",
+      "patch_id": "real-val-008",
+      "group": "capture-036",
+      "marked_divot": false,
+      "test_fold": 2,
+      "rgb_sha256": "13268d55e3f769b43fbce2347dad84db90a8ec6a465eb100841346caa21de96d"
+    },
+    {
+      "feature_row": 43,
+      "domain": "real",
+      "patch_id": "real-val-009",
+      "group": "capture-036",
+      "marked_divot": false,
+      "test_fold": 2,
+      "rgb_sha256": "fd0fefa8914cb40d79163244f8c626cd47bf06ff17c945a21b0a516bc723b839"
+    },
+    {
+      "feature_row": 44,
+      "domain": "real",
+      "patch_id": "real-val-010",
+      "group": "capture-037",
+      "marked_divot": false,
+      "test_fold": 0,
+      "rgb_sha256": "99450c2c12cae2730dca855a8ee25ece8ea4c3ab21f6dd227b886bd7c0588c0e"
+    },
+    {
+      "feature_row": 45,
+      "domain": "real",
+      "patch_id": "real-val-011",
+      "group": "capture-027",
+      "marked_divot": false,
+      "test_fold": 0,
+      "rgb_sha256": "fd692a8da870ac00b129533b623b7eef7920b8d16c536a40255fab937be1b74d"
+    },
+    {
+      "feature_row": 46,
+      "domain": "real",
+      "patch_id": "real-val-012",
+      "group": "capture-027",
+      "marked_divot": false,
+      "test_fold": 0,
+      "rgb_sha256": "86aa588751eeae31c4d141db70d180bb6e3babcbb1bdf57e1566bcca791cdad0"
+    },
+    {
+      "feature_row": 47,
+      "domain": "real",
+      "patch_id": "real-val-013",
+      "group": "capture-029",
+      "marked_divot": false,
+      "test_fold": 3,
+      "rgb_sha256": "f691af6cd6b6ef915905c6e39833d4376930b9ed75508c3eb081f1b495af1101"
+    },
+    {
+      "feature_row": 48,
+      "domain": "real",
+      "patch_id": "real-val-014",
+      "group": "capture-029",
+      "marked_divot": false,
+      "test_fold": 3,
+      "rgb_sha256": "8e033921aef0fd8d1103373b744695f69a9545aea63d786e5d0d2be5a44af798"
+    },
+    {
+      "feature_row": 49,
+      "domain": "real",
+      "patch_id": "real-val-015",
+      "group": "capture-030",
+      "marked_divot": false,
+      "test_fold": 1,
+      "rgb_sha256": "88861d4c0ab72f1fe284a735a789a17f8f7ac4a31a3df4e28a15d010893b6bee"
+    },
+    {
+      "feature_row": 50,
+      "domain": "real",
+      "patch_id": "real-val-016",
+      "group": "capture-030",
+      "marked_divot": false,
+      "test_fold": 1,
+      "rgb_sha256": "dcb9328797f898607791f8acc385985d318a9e9a1298715149904a69afc1e793"
+    },
+    {
+      "feature_row": 51,
+      "domain": "real",
+      "patch_id": "real-val-017",
+      "group": "capture-033",
+      "marked_divot": false,
+      "test_fold": 2,
+      "rgb_sha256": "551f4724218c3c3b47085473f4728223d71274984971bb957e10f2fa23af076a"
+    },
+    {
+      "feature_row": 52,
+      "domain": "real",
+      "patch_id": "real-val-018",
+      "group": "capture-033",
+      "marked_divot": false,
+      "test_fold": 2,
+      "rgb_sha256": "7ea19c78b05ab385efa94c3d09b3c915a1c7d444f1ca7c764e72ba14a22d456e"
+    },
+    {
+      "feature_row": 53,
+      "domain": "real",
+      "patch_id": "real-val-019",
+      "group": "capture-034",
+      "marked_divot": false,
+      "test_fold": 4,
+      "rgb_sha256": "8dcddd69358265d8a97c448ee4d5dcb16fedf93b272b6b28415bc61d03c3b333"
+    },
+    {
+      "feature_row": 54,
+      "domain": "real",
+      "patch_id": "real-val-020",
+      "group": "capture-034",
+      "marked_divot": false,
+      "test_fold": 4,
+      "rgb_sha256": "a2932dc496e7671b80c7b4545a032e95249a68577cb188d8f242cd13860bd580"
+    },
+    {
+      "feature_row": 55,
+      "domain": "real",
+      "patch_id": "real-val-021",
+      "group": "capture-038",
+      "marked_divot": false,
+      "test_fold": 1,
+      "rgb_sha256": "41cd50f105839aacccac4339bda42bfbb28c9763f5b371f229088b25a369d92e"
+    },
+    {
+      "feature_row": 56,
+      "domain": "real",
+      "patch_id": "real-val-022",
+      "group": "capture-038",
+      "marked_divot": false,
+      "test_fold": 1,
+      "rgb_sha256": "31d6b6767e00eb6b77334eb44ad9b64915269486e76c0e97e8de92c908da2df1"
+    },
+    {
+      "feature_row": 57,
+      "domain": "real",
+      "patch_id": "real-val-023",
+      "group": "capture-039",
+      "marked_divot": false,
+      "test_fold": 3,
+      "rgb_sha256": "492cdb62edcac0d18035caa7268a248aa6953a9dd7b120ae152311c00884dc06"
+    },
+    {
+      "feature_row": 58,
+      "domain": "real",
+      "patch_id": "real-val-024",
+      "group": "capture-039",
+      "marked_divot": false,
+      "test_fold": 3,
+      "rgb_sha256": "90fa4c307421478c4987b8b4abcbc4d0f7baf35b4fde5e0ddf564e7d7e90ca02"
+    },
+    {
+      "feature_row": 59,
+      "domain": "real",
+      "patch_id": "real-val-025",
+      "group": "capture-040",
+      "marked_divot": false,
+      "test_fold": 4,
+      "rgb_sha256": "6c3d4eedf7d01b8c0aef6ca55817ae684cdb6cf7d46953633aa673a0c9951cac"
+    },
+    {
+      "feature_row": 60,
+      "domain": "real",
+      "patch_id": "real-val-026",
+      "group": "capture-040",
+      "marked_divot": false,
+      "test_fold": 4,
+      "rgb_sha256": "9632192dc1ddee98163fb0e81948c9f655e8870279f1834c50cf31ba15da4941"
+    },
+    {
+      "feature_row": 61,
+      "domain": "real",
+      "patch_id": "real-val-027",
+      "group": "capture-041",
+      "marked_divot": false,
+      "test_fold": 2,
+      "rgb_sha256": "2e9874a2ec56e038fbb369bda51c868e1ff300a16fe6e9101f214d8cf7e2ae8c"
+    },
+    {
+      "feature_row": 62,
+      "domain": "real",
+      "patch_id": "real-val-028",
+      "group": "capture-041",
+      "marked_divot": false,
+      "test_fold": 2,
+      "rgb_sha256": "adf265460b9d89d87db4e17ff4602c945083379f85d4dcda6cf9f9e1d08da157"
+    },
+    {
+      "feature_row": 63,
+      "domain": "real",
+      "patch_id": "real-val-029",
+      "group": "capture-042",
+      "marked_divot": false,
+      "test_fold": 4,
+      "rgb_sha256": "1e05e9c7d065add41f2051d3b2b4611545a24e22b65709d8b45cc89a71c53943"
+    },
+    {
+      "feature_row": 64,
+      "domain": "real",
+      "patch_id": "real-val-030",
+      "group": "capture-042",
+      "marked_divot": false,
+      "test_fold": 4,
+      "rgb_sha256": "c61719736472a06c77684275a9f1611a4c951e1a92eff22cd70895f5b1fead68"
+    },
+    {
+      "feature_row": 65,
+      "domain": "real",
+      "patch_id": "real-val-031",
+      "group": "capture-043",
+      "marked_divot": false,
+      "test_fold": 0,
+      "rgb_sha256": "fa23e55f00f1d8ac613b3e23d9cee210e7e085de9c35283b5003068b73cce810"
+    },
+    {
+      "feature_row": 66,
+      "domain": "real",
+      "patch_id": "real-val-032",
+      "group": "capture-044",
+      "marked_divot": false,
+      "test_fold": 0,
+      "rgb_sha256": "ed88524eb2a4ed9a95b0c736cf8b5dbedf280d372e475bb93fdd39768c3ab3d8"
+    },
+    {
+      "feature_row": 67,
+      "domain": "real",
+      "patch_id": "real-val-033",
+      "group": "capture-044",
+      "marked_divot": false,
+      "test_fold": 0,
+      "rgb_sha256": "b3e10964f46bf82c2ce9a855a58eb570ec5c94bce36a31c880e21c131c2c9677"
+    }
+  ]
+}

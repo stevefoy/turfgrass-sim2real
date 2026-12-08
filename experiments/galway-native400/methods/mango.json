@@ -1,0 +1,206 @@
+{
+  "schema": "turfgrass_sim2real.method_audit/v1",
+  "audit_date": "2026-12-08",
+  "status": "completed_qualified_25000_updates",
+  "data": {
+    "native_RGB_size": [
+      400,
+      400
+    ],
+    "RGB_normalization": "float32 uint8 /127.5 -1; no crop resize or sharpening in these trainers",
+    "train_synthetic": 3176,
+    "train_real": 91,
+    "development_val_synthetic": 100,
+    "development_val_real": 34,
+    "training_manifest_sha256": "49235ff07dbbf10fa19438fd60ea21bd9f8e9015945f81abe9cc8fe8caf7bb30",
+    "pairing": "unpaired domains; family/parent separated TRAIN versus development VAL",
+    "target": "original rectified Galway RGB, not Restormer-deblurred targets",
+    "NDVI_used_in_training": false,
+    "TEST_pixels_used_in_training": false
+  },
+  "batch_size": 1,
+  "global_updates": 25000,
+  "pretrained_or_LoRA": false,
+  "trainable_rank": "not applicable; complete convolutional networks trained",
+  "optimizer": {
+    "name": "Adam",
+    "betas": [
+      0.5,
+      0.999
+    ],
+    "weight_decay": 0
+  },
+  "export": {
+    "domain": "synthetic to real",
+    "count": 100,
+    "size": [
+      400,
+      400
+    ],
+    "source_pixels_replaced": false,
+    "postprocessing": "tanh [-1,1] -> round(clip((value+1)*127.5,0,255)) uint8 PNG only"
+  },
+  "shared_continuation": {
+    "start_step": 20000,
+    "end_step": 25000,
+    "shuffle_seed": 20261207,
+    "schedule_sha256": "849a731631419ebf6f06057af408c38ed377110bd8cf609d5134346a2d950523",
+    "bridge_plan_sha256": "14fc9658b616b0eee2a30c9e7e8baf9405b5156d3d79dd8d1c3850883f27e471",
+    "scope": "external source/target indices and four independent H/V flip flags only"
+  },
+  "replay_limits": [
+    "One run per method, not a multi-seed estimate. 25000 means global sample updates, not epochs or convergence.",
+    "Equal final update counts and a shared cohort do not equal matched architectures, compute, losses, initialization, numerical precision or complete learning-rate histories.",
+    "All four share only the external 20000-to-25000 source/target index and horizontal/vertical flip schedule. CUT/FastCUT/MANGO additionally share the 0-to-20000 external schedule.",
+    "Development validation was repeatedly inspected during the research. It is not a new independent test and cannot establish downstream real-divot segmentation utility.",
+    "Raw exports have no mask compositing, retained-soil replacement, sharpening or colour repair. Preservation is not guaranteed.",
+    "Private images, checkpoints, archived workstation orchestration and CUDA environment are not distributed. Published helpers and audit metadata are not a complete one-command retraining system.",
+    "Git revisions below were observed during the publication audit; the original plans bind exact source-file SHA256 rather than recording a Git revision. File pins take precedence if a checkout differs.",
+    "Byte-identical GPU replay across different hardware/software is not promised."
+  ],
+  "method": "mango",
+  "upstream": {
+    "paper": "https://arxiv.org/abs/2601.09605",
+    "title": "Sim2real Image Translation Enables Viewpoint-Robust Policies from Fixed-Camera Datasets",
+    "authors": [
+      "Jeremiah Coholich",
+      "Justin Wit",
+      "Robert Azarcon",
+      "Zsolt Kira"
+    ],
+    "year": 2026,
+    "author_repository": "https://github.com/jmcoholich/mango-release",
+    "checkout_revision_observed_2026_12_08": "88631bc08ee62385cc2ebc2fd2202fd1b53f5666",
+    "revision_url": "https://github.com/jmcoholich/mango-release/tree/88631bc08ee62385cc2ebc2fd2202fd1b53f5666",
+    "license": "MIT for original code; README additionally declares third-party Apache2.0 components",
+    "license_url": "https://github.com/jmcoholich/mango-release/blob/88631bc08ee62385cc2ebc2fd2202fd1b53f5666/LICENSE",
+    "license_sha256": "c478fdb086156b7fb2e9ba329b7527cb90b98022010db2e2da1c04dd00c1c75a",
+    "license_caveat": "README references NOTICE/LICENSES but those paths are absent in the audited checkout. Third-party terms still require upstream review; no upstream code vendored here.",
+    "working_tree_note": "Clean checkout during publication audit; original plan records source SHA256, not Git HEAD."
+  },
+  "architecture": {
+    "G": "one upstream9-block residual generator, ngf64, instance norm, anti-aliased down/up, Xavier0.02, tanh RGB, no dropout",
+    "D": "upstream patch discriminator, ndf128,n_layers_D3,D_patch_size36;121native36x36 rotated patches per400x400 image",
+    "F": "seven output256 MLP heads:5encoder+2decoder",
+    "lazy_initialization": "center64x64 A/B/A_seg warmup; no Adam step, zero gradients and reset seed; criterion wrapped before warmup",
+    "paired_initial_weights_with_CUT": false
+  },
+  "losses": {
+    "G": "LSGAN +(modified_encoder_NCE_A+modified_encoder_NCE_B)/2 +decoder_intra_NCE_A",
+    "lambda_GAN": 1,
+    "lambda_NCE": 1,
+    "encoder_layers": [
+      0,
+      4,
+      8,
+      12,
+      16
+    ],
+    "encoder_soft_CE_params": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "decoder_intra_layers": [
+      28,
+      31
+    ],
+    "decoder_layer_coefficients": [
+      0.5,
+      1.0
+    ],
+    "decoder_reduction": "weighted sum of two decoder criteria divided2",
+    "decoder_soft_CE_param": 1,
+    "dot_product_threshold": 0.9,
+    "dot_product_scale": 0.5,
+    "nce_idt": true,
+    "temperature": 0.07,
+    "sampled_features_per_layer": 256,
+    "negatives": "within-image; modified upstream criterion; source255centres excluded from anchors AND negatives",
+    "source_labels": {
+      "0": "valid non-cavity, not certified pure grass",
+      "1": "visible cavity",
+      "255": "invalid/unknown; not a third semantic class"
+    },
+    "target_segmentation": null,
+    "ignore_protocol": "private criterion options copy; num_patches temporarily retainedN; restore in finally; batch1; fail if fewer than2valid samples; all-valid tensors pass through unchanged",
+    "receptive_field_caveat": "Only sampled centres ignored; feature context may cross invalid pixels",
+    "use_proprioception": false,
+    "RGB_or_Sobel_preservation_loss": false,
+    "hard_pixel_lock": false,
+    "flip_equivariance": false,
+    "replay_pool_size": 0
+  },
+  "sampling": {
+    "seed_initial_and_0_20000": 20261206,
+    "external_schedule_0_20000_sha256": "f2710336ac4ee5d1fb430ffa9c94a4f2068a6057bf31c9d87ca482290e25f8b8",
+    "order": "same external source/target indices and H/V flags as CUT/FastCUT; A_seg follows A flips",
+    "native_extra_randomness": "upstream arbitrary bilinear discriminator rotations and PatchNCE sampling; not matched to CUT internal RNG",
+    "opt_deterministic": false
+  },
+  "learning_rate_zero_based_index": [
+    {
+      "index": "0..9999",
+      "D": 0.0002,
+      "G_F": 0.0001
+    },
+    {
+      "index": "10000..19999",
+      "D": "0.0002*min(1,(20000-index)/10000)",
+      "G_F": "half D; final1e-8"
+    },
+    {
+      "index": "20000..20499",
+      "D": "2e-6+((index-20000)/500)*8e-6",
+      "G_F": "half D"
+    },
+    {
+      "index": "20500..24999",
+      "D": 1e-05,
+      "G_F": 5e-06
+    }
+  ],
+  "precision": {
+    "torch": "2.5.1+cu121",
+    "CUDA_build": "12.1",
+    "arithmetic": "FP32; upstream ampFalse; TF32False",
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": true,
+    "CPU_threads": 2,
+    "low_memory_adapter": "non-reentrant generator activation checkpointing, preserve_rng_stateTrue; no loss/weight change"
+  },
+  "resume": {
+    "state": "G,D,F; all3Adam states; Python/NumPy/Torch/CUDA RNG; plan/source/data contracts",
+    "checkpoint_every_updates": 100,
+    "final_Adam_step_counters": 25000
+  },
+  "pins": {
+    "original_plan_sha256": "50f0402f1c329774ea7d4088de9171881ffde09c754fe7ae748c755633193bcf",
+    "source_files": {
+      "run_mango.py": "45fd9ff824116dab5424bba9e7b31641a6e559c57b5d5e872eea3f312edd53ca",
+      "engine_adapter.py": "9f40e3836ad3c271ad3132d3b7dac7e598718ea59e7b5198d8b215112787a6e6",
+      "mango_ignore.py": "344aa3781b70d86d9f686cfaf90cd38ded1e1adaaea34cf48723ab700831f23c",
+      "study_runtime.py": "f607b192de3a9b9660a4f84a1cd42711948e8e549313528f4036b5869a19d29e",
+      "models/cut_model.py": "17b53e8370756f2de2ed784a1dcbb47131cbba9ba62bba05e94e171a77d6bfb6",
+      "models/networks.py": "829175a187a2886a1e782d67797811854194a23a4d1187360ac3b65052461289",
+      "models/patchnce.py": "4b5c43b3761446dac82824e992c51f3b390f05f8d216a8269658d05ce90a8643",
+      "models/base_model.py": "5576109dc279a7583127ad466e7d26d89ff4222cd67e587864413098ec022b42",
+      "options/base_options.py": "733100c86fc1c99b60f370c6fd45b7eda734b775801849ca7f65bd55bdbf38c1",
+      "options/train_options.py": "f12f2e5cec33642b5740497004149b724dd62478b6d73d2642755197476e13c4",
+      "train_extension.py": "7356444406127e962f3bcb5d172bda8457fc7f128889de923f023cee1160857b",
+      "resume_mango_low_memory.py": "ece5d91a1e9f0f91fbf5d97e5eb51b7fd01d7e588d7fb4eaa632c14db298e90a"
+    },
+    "artifacts": {
+      "parent_receipt_sha256": "6bfd7a61faa7db373d553298e7e447081837f58bc96762b5c4c2f875eaa9850d",
+      "parent_checkpoint_sha256": "aa7240127884aeed2c0b55d2f57ce5495d6f2d9cef17e7456c86fcb7b2dc5d34",
+      "receipt_sha256": "cbd4f44928d0241afa890df8d8aadfd6a4b4e74946114cb7a3210a19549f3413",
+      "checkpoint_sha256": "0ebd98cb02554bb8fd8b403e3254e197e6b2b80a31c09c655beab393b464e9d2",
+      "export_manifest_sha256": "78a7d8543cc8a6edcf0d87206fedced04df5835e25981f8c83d6800f4de6a4e6",
+      "checkpoint_alias": "mango/checkpoints/step_00025000.pt",
+      "exports_alias": "mango/samples/step_00025000/exports.json",
+      "receipt_alias": "mango/segments/step_00025000.json"
+    }
+  }
+}

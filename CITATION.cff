@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this experiment record, cite the repository at the Git commit you used and the applicable source method papers."
+title: "Turfgrass Sim-to-Real: Galway Bay Pilot Experiment Record"
+type: software
+authors:
+  - family-names: Foy
+    given-names: Stephen
+repository-code: "https://github.com/stevefoy/turfgrass-sim2real"
+abstract: "Run provenance, reproducibility components and aggregate results for unpaired RGB translation of synthetic turfgrass with divots to the Galway Bay survey domain."
+keywords:
+  - turfgrass
+  - sim-to-real
+  - image translation
+  - golf divots
+  - domain adaptation

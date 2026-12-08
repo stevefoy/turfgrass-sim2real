@@ -1,0 +1,60 @@
+{
+  "schema": "turfgrass_sim2real/public_cohort/v1",
+  "native_rgb_width_height": [
+    400,
+    400
+  ],
+  "original_prepared_manifest_sha256": "49235ff07dbbf10fa19438fd60ea21bd9f8e9015945f81abe9cc8fe8caf7bb30",
+  "original_prepared_manifest_schema": "cyclegan_mown500_highres_data/v1",
+  "public_cohort_sha256": "062cb7cc4f741df8915b8474087ff6f63240162aa74ee6ff6ea350347d5fcb05",
+  "subsets": {
+    "train_synthetic": {
+      "crops": 3176,
+      "marked_divot_crops": 616,
+      "parents": 400
+    },
+    "val_synthetic": {
+      "crops": 100,
+      "marked_divot_crops": 40,
+      "parents": 50
+    },
+    "train_real": {
+      "crops": 91,
+      "marked_divot_crops": 10,
+      "parents": 27
+    },
+    "val_real": {
+      "crops": 34,
+      "marked_divot_crops": 0,
+      "parents": 18
+    }
+  },
+  "synthetic_release": {
+    "parents": 500,
+    "render_width_height": [
+      4608,
+      3456
+    ],
+    "mowing_height_mm": [
+      16,
+      24,
+      32
+    ],
+    "held_out_source_families": 50,
+    "reserved_test_families": 50,
+    "test_used": false
+  },
+  "real_reference": {
+    "site": "Galway Bay fairway",
+    "survey_date": "2026-10-28",
+    "cameras": [
+      "Parrot Sequoia",
+      "Parrot Sequoia+"
+    ],
+    "images": "Original lens-rectified RGB, native pixels before deblurring",
+    "selection": "Fixed RGB greenness rule on surrounding turf",
+    "held_out_capture_blocks": 2
+  },
+  "ordering": "split_index is the original zero-based array index within each domain and split.",
+  "real_aliases": "Capture and crop identifiers are anonymous. RGB and mask checksums identify exact files."
+}
